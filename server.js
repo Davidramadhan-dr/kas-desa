@@ -188,4 +188,6 @@ if (require.main === module) {
     });
 }
 
+app.seedIfEmpty = seedIfEmpty;
+
 module.exports = app;
