@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#05070c">
+  <title>Stor Kas — Kas Desa</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/loader.js"></script>
+</head>
+<body>
+  <div class="app">
+    <div id="sidebar-slot"></div>
+    <main class="main">
+      <div id="topbar"></div>
+
+      <div class="card fade-in" style="margin-bottom:18px">
+        <div class="steps" id="steps">
+          <div class="step active" id="step-1"><span class="num">1</span> Pilih Metode</div>
+          <div class="step" id="step-2"><span class="num">2</span> Transfer &amp; Bukti</div>
+          <div class="step" id="step-3"><span class="num">3</span> Selesai</div>
+        </div>
+
+        <div id="pane-1">
+          <div class="section-title">Pilih metode pembayaran</div>
+          <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr))" id="pilih-metode">
+            <div class="pay-card" data-metode="QRIS">
+              <div class="pay-ic" style="background:#0f2e63;color:#fff">QRIS</div>
+              <div><div class="name">QRIS</div><div class="desc">Scan kode untuk bayar</div></div>
+            </div>
+            <div class="pay-card" data-metode="DANA">
+              <div class="pay-ic" style="background:#fff;color:#139cf0;border:1px solid var(--line)">DANA</div>
+              <div><div class="name">DANA</div><div class="desc">Transfer ke nomor DANA</div></div>
+            </div>
+            <div class="pay-card" data-metode="GOPAY">
+              <div class="pay-ic" style="background:#fff;color:#00aed6;border:1px solid var(--line)">GOPAY</div>
+              <div><div class="name">GoPay</div><div class="desc">Transfer ke nomor GoPay</div></div>
+            </div>
+            <div class="pay-card" data-metode="BRI">
+              <div class="pay-ic" style="background:#fff;color:#2255a4;border:1px solid var(--line)">BRI</div>
+              <div><div class="name">BRI</div><div class="desc">Transfer ke rekening BRI</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="pane-2" class="hidden">
+          <div class="grid" id="kas-pane2" style="grid-template-columns:1fr 1fr;align-items:start">
+            <div>
+              <div class="section-title">Bayar ke</div>
+              <div id="tujuan-bayar"></div>
+            </div>
+            <div>
+              <div class="section-title">Lengkapi setoran</div>
+              <form id="form-stor" novalidate>
+                <div class="field">
+                  <label for="jumlah">Jumlah Iuran</label>
+                  <input class="input" id="jumlah" type="number" min="1" placeholder="cth: 50000">
+                  <div class="hint" id="hint-iuran"></div>
+                  <div class="error-text" id="err-jumlah">Jumlah harus sesuai iuran mingguan.</div>
+                </div>
+                <div class="field">
+                  <label>Upload Bukti Transfer</label>
+                  <div class="drop" id="drop">
+                    <p style="font-weight:700;font-size:.9rem">Klik untuk pilih gambar</p>
+                    <p style="font-size:.78rem">jpg / png, maks 5MB</p>
+                    <img class="preview hidden" id="preview" alt="Bukti transfer">
+                    <input type="file" id="file-bukti" accept="image/jpeg,image/png" class="hidden">
+                  </div>
+                  <div class="error-text" id="err-bukti">Bukti transfer wajib diupload.</div>
+                </div>
+                <div class="field">
+                  <label for="catatan">Catatan (opsional)</label>
+                  <input class="input" id="catatan" placeholder="cth: atas nama Budi">
+                </div>
+                <div class="row" style="gap:10px;flex-wrap:wrap">
+                  <button class="btn btn-ghost" type="button" id="btn-back">Kembali</button>
+                  <button class="btn btn-primary" type="submit" id="btn-stor">Stor Kas Sekarang</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div id="pane-3" class="hidden">
+          <div class="center" style="padding:20px 0 10px">
+            <div style="width:76px;height:76px;margin:0 auto 16px;border-radius:50%;background:var(--ok-soft);color:var(--ok);display:grid;place-items:center">
+              <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+            </div>
+            <h3 style="font-size:1.2rem;letter-spacing:-.02em">Stor Kas Terkirim!</h3>
+            <p class="muted" style="max-width:420px;margin:8px auto 0;font-size:.92rem">
+              Bukti transfer Anda sudah dikirim ke admin untuk diverifikasi.
+              Status persetujuan bisa dicek di dashboard.
+            </p>
+            <div class="row" style="justify-content:center;gap:12px;margin-top:22px;flex-wrap:wrap">
+              <a class="btn btn-primary" href="/dashboard">Lihat Dashboard</a>
+              <button class="btn btn-ghost" type="button" id="btn-lagi">Stor Kas Lainnya</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card fade-in">
+        <div class="spread" style="margin-bottom:8px">
+          <div class="section-title" style="margin:0">Riwayat Stor Kas Saya</div>
+          <span class="muted" style="font-size:.78rem;font-weight:700">Semua status</span>
+        </div>
+        <div class="table-wrap">
+          <table class="tbl">
+            <thead>
+              <tr><th>Pekan</th><th>Metode</th><th>Jumlah</th><th>Status</th><th>Bukti</th></tr>
+            </thead>
+            <tbody id="tbl-riwayat"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/kas.js"></script>
+</body>
+</html>

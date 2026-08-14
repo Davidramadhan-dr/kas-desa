@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#05070c">
+  <title>Profil — Kas Desa</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/loader.js"></script>
+</head>
+<body>
+  <div class="app">
+    <div id="sidebar-slot"></div>
+    <main class="main">
+      <div id="topbar"></div>
+
+      <div class="grid" id="profile-cols" style="grid-template-columns:1fr 1fr;align-items:start">
+        <div class="card fade-in">
+          <div class="section-title">Kartu Warga</div>
+          <div class="profile-head" style="margin-bottom:18px">
+            <div class="avatar-lg" id="avatar-lg">?</div>
+            <div>
+              <h3 style="font-size:1.2rem;letter-spacing:-.02em" id="p-nama">—</h3>
+              <div class="row" style="gap:8px;margin-top:4px;flex-wrap:wrap">
+                <span class="tag" id="p-role">warga</span>
+                <span class="muted" style="font-size:.82rem">@<span id="p-username">—</span></span>
+              </div>
+            </div>
+          </div>
+          <div class="info-line"><span>Nomor Rumah</span><span id="p-norumah">—</span></div>
+          <div class="info-line"><span>No. HP</span><span id="p-telepon">—</span></div>
+          <div class="info-line"><span>Tanggal Lahir</span><span id="p-tgl">—</span></div>
+          <div class="info-line"><span>Pekerjaan</span><span id="p-pekerjaan">—</span></div>
+          <div class="info-line"><span>Alamat</span><span id="p-alamat">—</span></div>
+          <div class="info-line"><span>Bergabung</span><span id="p-joined">—</span></div>
+        </div>
+
+        <div class="card fade-in">
+          <div class="section-title">Edit Profil</div>
+          <form id="form-edit" novalidate>
+            <div class="field">
+              <label for="nama">Nama Lengkap</label>
+              <input class="input" id="nama">
+              <div class="error-text" id="err-nama">Nama tidak boleh kosong.</div>
+            </div>
+            <div class="grid" style="grid-template-columns:1fr 1fr;gap:12px">
+              <div class="field">
+                <label for="telepon">No. HP</label>
+                <input class="input" id="telepon" placeholder="08xxxxxxxxxx">
+              </div>
+              <div class="field">
+                <label for="tanggalLahir">Tanggal Lahir</label>
+                <input class="input" id="tanggalLahir" type="date">
+              </div>
+            </div>
+            <div class="grid" style="grid-template-columns:1fr 1fr;gap:12px">
+              <div class="field">
+                <label for="pekerjaan">Pekerjaan</label>
+                <input class="input" id="pekerjaan" placeholder="cth: Petani">
+              </div>
+              <div class="field">
+                <label for="noRumah">No. Rumah (tetap)</label>
+                <input class="input" id="noRumah" disabled>
+              </div>
+            </div>
+            <div class="field">
+              <label for="alamat">Alamat</label>
+              <textarea class="textarea" id="alamat" placeholder="cth: Dusun Krajan, RT 01"></textarea>
+            </div>
+            <button class="btn btn-primary btn-block" type="submit" id="btn-simpan">Simpan Perubahan</button>
+          </form>
+        </div>
+
+        <div class="card fade-in" style="grid-column:1/-1">
+          <div class="section-title">Ganti Password</div>
+          <div class="grid" id="pass-grid" style="grid-template-columns:1fr 1fr 1fr auto;gap:12px;align-items:end">
+            <div class="field" style="margin:0">
+              <label for="pass-lama">Password Lama</label>
+              <input class="input" id="pass-lama" type="password">
+            </div>
+            <div class="field" style="margin:0">
+              <label for="pass-baru">Password Baru</label>
+              <input class="input" id="pass-baru" type="password" placeholder="min. 6 karakter">
+            </div>
+            <div class="field" style="margin:0">
+              <label for="pass-konf">Konfirmasi Baru</label>
+              <input class="input" id="pass-konf" type="password">
+            </div>
+            <button class="btn btn-accent" type="button" id="btn-ganti">Ganti Password</button>
+          </div>
+          <div class="error-text" id="err-pass">Password baru tidak cocok / terlalu pendek.</div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/profile.js"></script>
+</body>
+</html>

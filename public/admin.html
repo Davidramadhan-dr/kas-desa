@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#05070c">
+  <title>Admin — Kas Desa</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/loader.js"></script>
+</head>
+<body>
+  <div class="app">
+    <div id="sidebar-slot"></div>
+    <main class="main">
+      <div id="topbar"></div>
+
+      <div class="row" style="gap:10px;margin-bottom:18px;flex-wrap:wrap">
+        <button class="btn btn-primary" data-tab="pending" id="tab-pending">Menunggu <span id="cnt-pending" class="tag" style="background:rgba(255,255,255,.2);color:#fff">0</span></button>
+        <button class="btn btn-ghost" data-tab="all" id="tab-all">Semua Transaksi</button>
+        <button class="btn btn-ghost" data-tab="settings" id="tab-settings">Pengaturan</button>
+      </div>
+
+      <div id="view-pending">
+        <div class="card fade-in">
+          <div class="section-title">Persetujuan Stor Kas</div>
+          <div class="table-wrap">
+            <table class="tbl">
+              <thead>
+                <tr><th>Warga</th><th>Pekan</th><th>Metode</th><th>Jumlah</th><th>Bukti</th><th>Aksi</th></tr>
+              </thead>
+              <tbody id="tbl-pending"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div id="view-all" class="hidden">
+        <div class="card fade-in">
+          <div class="section-title">Semua Transaksi Kas</div>
+          <div class="table-wrap">
+            <table class="tbl">
+              <thead>
+                <tr><th>Warga</th><th>Pekan</th><th>Metode</th><th>Jumlah</th><th>Status</th><th>Tanggal</th></tr>
+              </thead>
+              <tbody id="tbl-all"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div id="view-settings" class="hidden">
+        <div class="grid" id="admin-settings" style="grid-template-columns:1fr 1fr;align-items:start">
+          <div class="card fade-in">
+            <div class="section-title">Informasi Desa</div>
+            <div class="field">
+              <label for="s-nama">Nama Desa</label>
+              <input class="input" id="s-nama">
+            </div>
+            <div class="field">
+              <label for="s-alamat">Alamat</label>
+              <input class="input" id="s-alamat">
+            </div>
+            <div class="field">
+              <label for="s-tentang">Tentang Desa</label>
+              <textarea class="textarea" id="s-tentang"></textarea>
+            </div>
+            <div class="field">
+              <label for="s-iuran">Iuran Mingguan (Rp)</label>
+              <input class="input" id="s-iuran" type="number" min="0">
+            </div>
+            <button class="btn btn-primary btn-block" id="btn-simpan-info">Simpan Info Desa</button>
+          </div>
+
+          <div>
+            <div class="card fade-in" style="margin-bottom:18px">
+              <div class="section-title">Pembayaran</div>
+              <div class="grid" id="rek-grid" style="grid-template-columns:1fr 1fr;gap:12px">
+                <div class="field">
+                  <label for="s-dana">Nomor DANA</label>
+                  <input class="input" id="s-dana">
+                </div>
+                <div class="field">
+                  <label for="s-gopay">Nomor GoPay</label>
+                  <input class="input" id="s-gopay">
+                </div>
+              </div>
+              <div class="field">
+                <label for="s-bri">No. Rekening BRI</label>
+                <input class="input" id="s-bri">
+              </div>
+              <button class="btn btn-primary btn-block" id="btn-simpan-rek">Simpan Pembayaran</button>
+            </div>
+
+            <div class="card fade-in">
+              <div class="section-title">Gambar QRIS (jpg)</div>
+              <div class="qris-box" style="padding:14px">
+                <img id="qris-preview" src="" alt="QRIS" style="width:160px;height:160px">
+              </div>
+              <div class="drop" id="drop-qris" style="margin-bottom:10px">
+                <p style="font-weight:700;font-size:.9rem">Klik untuk upload QRIS baru</p>
+                <p style="font-size:.78rem">jpg / png, akan disimpan sebagai qris.jpg</p>
+                <input type="file" id="file-qris" accept="image/jpeg,image/png" class="hidden">
+              </div>
+              <button class="btn btn-accent btn-block" id="btn-qris">Upload QRIS</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

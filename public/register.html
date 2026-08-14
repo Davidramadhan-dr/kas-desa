@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#05070c">
+  <title>Daftar — Kas Desa</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/loader.js"></script>
+</head>
+<body>
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18M5 10V6h14v4M5 10v10h14V10"/><path d="M9 14h6"/></svg>
+      </div>
+      <h1>Buat akun baru</h1>
+      <p class="sub">Bergabung untuk ikut serta iuran kas desa.</p>
+
+      <form id="form-register" novalidate>
+        <div class="field">
+          <label for="nama">Nama Lengkap</label>
+          <input class="input" id="nama" name="nama" placeholder="cth: Budi Santoso">
+          <div class="error-text" id="err-nama">Nama wajib diisi.</div>
+        </div>
+        <div class="field">
+          <label for="noRumah">No. Rumah</label>
+          <input class="input" id="noRumah" name="noRumah" placeholder="cth: 01">
+          <div class="hint">Nomor urut rumah warga.</div>
+          <div class="error-text" id="err-noRumah">Nomor rumah wajib diisi.</div>
+        </div>
+        <div class="grid" id="reg-top" style="grid-template-columns:1fr 1fr;gap:12px">
+          <div class="field">
+            <label for="username">Username</label>
+            <input class="input" id="username" name="username" placeholder="min. 4 karakter" autocomplete="username">
+            <div class="error-text" id="err-username">Username minimal 4 karakter.</div>
+          </div>
+          <div class="field">
+            <label for="telepon">No. HP</label>
+            <input class="input" id="telepon" name="telepon" placeholder="08xxxxxxxxxx" autocomplete="tel">
+          </div>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input class="input" id="password" name="password" type="password" placeholder="min. 6 karakter" autocomplete="new-password">
+          <div class="error-text" id="err-password">Password minimal 6 karakter.</div>
+        </div>
+        <button class="btn btn-primary btn-block btn-lg" id="btn-submit" type="submit">Daftar</button>
+      </form>
+
+      <p class="center muted" style="margin-top:20px;font-size:.88rem">
+        Sudah punya akun? <a href="/login">Masuk di sini</a>
+      </p>
+      <p class="center" style="margin-top:14px;font-size:.78rem">
+        <a href="/">← Kembali ke beranda</a>
+      </p>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>
